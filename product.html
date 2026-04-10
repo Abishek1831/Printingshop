@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Sri Kumaran Xerox & Printers</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .product-detail-section { padding: 40px 0 80px; }
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .product-detail-image {
+      background: var(--beige);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-detail-image img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-detail-image .emoji {
+      position: relative;
+      z-index: 1;
+    }
+    .product-detail-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    }
+    .product-badge-large {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--off-black);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+    .product-badge-large.sale { background: #e74c3c; }
+    .product-detail-info h1 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--off-black);
+      margin-bottom: 8px;
+    }
+    .product-category-tag {
+      display: inline-block;
+      background: var(--beige);
+      color: var(--mid-grey);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .product-price-section {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .product-current-price {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--off-black);
+    }
+    .product-original-price {
+      font-size: 1.2rem;
+      color: var(--light-grey);
+      text-decoration: line-through;
+    }
+    .product-discount {
+      background: #27ae60;
+      color: var(--white);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .product-description {
+      color: var(--mid-grey);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .product-options { margin-bottom: 24px; }
+    .option-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--off-black);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .size-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .size-btn {
+      padding: 10px 20px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .size-btn:hover { border-color: var(--mid-grey); }
+    .size-btn.selected {
+      border-color: var(--off-black);
+      background: var(--off-black);
+      color: var(--white);
+    }
+    .quantity-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: var(--beige);
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover { background: var(--beige-dark); }
+    .qty-input {
+      width: 60px;
+      height: 44px;
+      border: none;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .action-buttons .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 16px 32px;
+      font-size: 0.9rem;
+    }
+    .product-features {
+      background: var(--beige);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .features-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .feature-item:last-child { border-bottom: none; }
+    .feature-icon { font-size: 1.2rem; }
+    .feature-text { font-size: 0.9rem; color: var(--mid-grey); }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      font-size: 0.85rem;
+      color: var(--mid-grey);
+    }
+    .breadcrumb a { color: var(--mid-grey); }
+    .breadcrumb a:hover { color: var(--off-black); }
+    
+    /* Custom Options */
+    .custom-options-section {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .custom-options-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: var(--off-black);
+    }
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 16px;
+    }
+    .upload-area:hover {
+      border-color: var(--off-black);
+      background: var(--beige);
+    }
+    .upload-area.has-file {
+      border-color: #27ae60;
+      background: #f0f9f0;
+    }
+    .upload-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    .upload-text {
+      color: var(--mid-grey);
+      font-size: 0.9rem;
+    }
+    .upload-text strong { color: var(--off-black); }
+    .file-name {
+      color: #27ae60;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+    .custom-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .custom-input:focus {
+      outline: none;
+      border-color: var(--off-black);
+    }
+    .custom-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      min-height: 100px;
+      resize: vertical;
+    }
+    .custom-textarea:focus {
+      outline: none;
+      border-color: var(--off-black);
+    }
+    .color-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .color-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .color-btn:hover { transform: scale(1.1); }
+    .color-btn.selected {
+      border-color: var(--off-black);
+      box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--off-black);
+    }
+    .print-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .print-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .print-option:hover { background: var(--beige); }
+    .print-option.selected {
+      border-color: var(--off-black);
+      background: var(--off-black);
+      color: var(--white);
+    }
+    .print-option input { display: none; }
+    
+    @media (max-width: 900px) {
+      .product-detail-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sri Kumaran<span>Xerox</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Cart
+          <span class="cart-count hidden">0</span>
+        </a>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Cart</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-content">
+
+  <div class="product-detail-section">
+    <div class="container">
+      
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="products.html">Services</a>
+        <span>/</span>
+        <span id="breadcrumb-category">Category</span>
+        <span>/</span>
+        <span id="breadcrumb-name">Product Name</span>
+      </div>
+
+      <div class="product-detail-grid">
+        
+        <div class="product-detail-image" id="product-image-container">
+          <img id="product-image" src="" alt="Product" style="display:none;" onerror="this.style.display='none'; document.getElementById('product-emoji').style.display='block';">
+          <span id="product-emoji" class="emoji">🖨️</span>
+          <span id="product-badge" class="product-badge-large" style="display:none;">Popular</span>
+        </div>
+
+        <div class="product-detail-info">
+          <span id="product-category" class="category-tag">Xerox</span>
+          <h1 id="product-name">Product Name</h1>
+          
+          <div class="product-price-section">
+            <span id="product-price" class="product-current-price">₹0</span>
+            <span id="product-original" class="product-original-price">₹0</span>
+            <span id="product-discount" class="product-discount" style="display:none;">20% OFF</span>
+          </div>
+
+          <p id="product-desc" class="product-description">
+            Product description goes here.
+          </p>
+
+          <!-- Custom Options Section -->
+          <div id="custom-options-section" style="display:none;"></div>
+
+          <!-- Size/Type Options -->
+          <div class="product-options">
+            <label class="option-label">Select Option:</label>
+            <div id="size-options" class="size-options"></div>
+          </div>
+
+          <div class="quantity-section">
+            <label class="option-label" style="margin:0;">Quantity:</label>
+            <div class="quantity-selector">
+              <button class="qty-btn" onclick="updateQty(-1)">−</button>
+              <input type="text" class="qty-input" id="product-qty" value="1" readonly>
+              <button class="qty-btn" onclick="updateQty(1)">+</button>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-primary" onclick="buyNow()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Buy Now
+            </button>
+            <button class="btn btn-outline" onclick="addToCart()">Add to Cart</button>
+          </div>
+
+          <div class="product-features">
+            <div class="features-title">Service Details</div>
+            <div id="product-features"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Sri Kumaran<span>Xerox</span></div>
+        <p>Professional printing services in Palani, Tamil Nadu.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="products.html">All Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="https://wa.me/916385938660" target="_blank">WhatsApp</a>
+        <a href="tel:+919994106435">+91 99941 06435</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-bottom-text">© 2025 Sri Kumaran Xerox & Printers. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  let selectedProduct = null;
+  let selectedSize = '';
+  let currentQty = 1;
+
+  function getProductId() {
+    const params = new URLSearchParams(window.location.search);
+    return parseInt(params.get('id')) || 1;
+  }
+
+  function loadProduct() {
+    const productId = getProductId();
+    selectedProduct = PRODUCTS.find(p => p.id === productId);
+    
+    if (!selectedProduct) {
+      window.location.href = 'products.html';
+      return;
+    }
+
+    document.title = `${selectedProduct.name} — Sri Kumaran Xerox`;
+
+    document.getElementById('breadcrumb-category').textContent = selectedProduct.category;
+    document.getElementById('breadcrumb-name').textContent = selectedProduct.name;
+    document.getElementById('breadcrumb-category').href = `products.html?cat=${selectedProduct.category}`;
+
+    document.getElementById('product-emoji').textContent = selectedProduct.icon;
+    
+    // Show image if available
+    const productImg = document.getElementById('product-image');
+    const productEmoji = document.getElementById('product-emoji');
+    if (selectedProduct.image && selectedProduct.image !== "") {
+      productImg.src = selectedProduct.image;
+      productImg.style.display = 'block';
+      productImg.style.position = 'absolute';
+      productImg.style.width = '100%';
+      productImg.style.height = '100%';
+      productImg.style.objectFit = 'cover';
+      productEmoji.style.display = 'none';
+    } else {
+      productImg.style.display = 'none';
+      productEmoji.style.display = 'block';
+    }
+    
+    document.getElementById('product-category').textContent = selectedProduct.category;
+    document.getElementById('product-name').textContent = selectedProduct.name;
+    document.getElementById('product-desc').textContent = selectedProduct.description;
+    
+    document.getElementById('product-price').textContent = formatPrice(selectedProduct.price);
+    if (selectedProduct.originalPrice) {
+      document.getElementById('product-original').textContent = formatPrice(selectedProduct.originalPrice);
+      document.getElementById('product-original').style.display = 'inline';
+      const discount = Math.round((1 - selectedProduct.price / selectedProduct.originalPrice) * 100);
+      document.getElementById('product-discount').textContent = `${discount}% OFF`;
+      document.getElementById('product-discount').style.display = 'inline-block';
+    } else {
+      document.getElementById('product-original').style.display = 'none';
+      document.getElementById('product-discount').style.display = 'none';
+    }
+
+    if (selectedProduct.badge) {
+      const badge = document.getElementById('product-badge');
+      badge.textContent = selectedProduct.badge;
+      badge.style.display = 'inline-block';
+      if (selectedProduct.badge === 'Sale') badge.classList.add('sale');
+    }
+
+    const sizeContainer = document.getElementById('size-options');
+    if (selectedProduct.sizes && selectedProduct.sizes.length > 0) {
+      selectedSize = selectedProduct.sizes[0];
+      sizeContainer.innerHTML = selectedProduct.sizes.map((size, idx) => `
+        <button class="size-btn ${idx === 0 ? 'selected' : ''}" onclick="selectSize(this, '${size}')">${size}</button>
+      `).join('');
+    } else {
+      selectedSize = 'Standard';
+      sizeContainer.innerHTML = '<button class="size-btn selected">Standard</button>';
+    }
+
+    const featuresContainer = document.getElementById('product-features');
+    const details = selectedProduct.details || {};
+    let featuresHTML = '';
+    for (const [key, value] of Object.entries(details)) {
+      const icon = getFeatureIcon(key);
+      featuresHTML += `<div class="feature-item"><span class="feature-icon">${icon}</span><span class="feature-text"><strong>${key}:</strong> ${value}</span></div>`;
+    }
+    featuresContainer.innerHTML = featuresHTML;
+
+    // Render custom options if applicable
+    renderCustomOptions();
+  }
+
+  let customData = {};
+
+  function renderCustomOptions() {
+    const container = document.getElementById('custom-options-section');
+    if (!selectedProduct.customOptions) {
+      container.style.display = 'none';
+      return;
+    }
+
+    container.style.display = 'block';
+    container.innerHTML = `<div class="custom-options-section">
+      <div class="custom-options-title">📝 Customization Details</div>
+      
+      ${selectedProduct.customOptions.upload ? `
+        <div class="option-label">Upload Your Image/Design:</div>
+        <div class="upload-area" onclick="document.getElementById('file-input').click()" id="upload-area">
+          <div class="upload-icon">📤</div>
+          <div class="upload-text">
+            <strong>Click to upload</strong> or drag and drop<br>
+            <small>PNG, JPG, PDF (Max 10MB)</small>
+          </div>
+          <div class="file-name" id="file-name" style="display:none;"></div>
+        </div>
+        <input type="file" id="file-input" style="display:none" accept="image/*,.pdf" onchange="handleFileUpload(event)">
+      ` : ''}
+
+      ${selectedProduct.customOptions.placeholder ? `
+        <div class="option-label">${selectedProduct.customOptions.type === 'text' ? 'Enter Text for Stamp:' : 'Enter Details:'}</div>
+        <input type="text" class="custom-input" id="custom-text" placeholder="${selectedProduct.customOptions.placeholder}" oninput="customData.text = this.value">
+      ` : ''}
+
+      ${selectedProduct.customOptions.type === 'tshirt' || selectedProduct.customOptions.type === 'mug' ? `
+        <div class="option-label">T-shirt Color:</div>
+        <div class="color-options" id="color-options">
+          <button class="color-btn selected" style="background:#fff" onclick="selectColor(this, 'White')" title="White"></button>
+          <button class="color-btn" style="background:#000" onclick="selectColor(this, 'Black')" title="Black"></button>
+          <button class="color-btn" style="background:#3498db" onclick="selectColor(this, 'Blue')" title="Blue"></button>
+          <button class="color-btn" style="background:#e74c3c" onclick="selectColor(this, 'Red')" title="Red"></button>
+          <button class="color-btn" style="background:#2ecc71" onclick="selectColor(this, 'Green')" title="Green"></button>
+          <button class="color-btn" style="background:#f39c12" onclick="selectColor(this, 'Yellow')" title="Yellow"></button>
+          <button class="color-btn" style="background:#9b59b6" onclick="selectColor(this, 'Purple')" title="Purple"></button>
+          <button class="color-btn" style="background:#e67e22" onclick="selectColor(this, 'Orange')" title="Orange"></button>
+        </div>
+      ` : ''}
+
+      ${selectedProduct.customOptions.options ? `
+        <div class="option-label">Print Type:</div>
+        <div class="print-options" id="print-options">
+          ${selectedProduct.customOptions.options.map((opt, idx) => `
+            <label class="print-option ${idx === 0 ? 'selected' : ''}" onclick="selectPrintOption(this)">
+              <input type="radio" name="print-type" value="${opt}" ${idx === 0 ? 'checked' : ''}>
+              ${opt}
+            </label>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div class="option-label">Additional Instructions:</div>
+      <textarea class="custom-textarea" id="custom-instructions" placeholder="Tell us how you want your design - placement, size, colors, any special requirements..." oninput="customData.instructions = this.value"></textarea>
+    </div>`;
+  }
+
+  function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const uploadArea = document.getElementById('upload-area');
+      const fileNameDisplay = document.getElementById('file-name');
+      uploadArea.classList.add('has-file');
+      fileNameDisplay.style.display = 'block';
+      fileNameDisplay.textContent = `✓ ${file.name}`;
+      customData.fileName = file.name;
+      customData.file = file;
+    }
+  }
+
+  function selectColor(btn, color) {
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    customData.color = color;
+  }
+
+  function selectPrintOption(label) {
+    document.querySelectorAll('.print-option').forEach(b => b.classList.remove('selected'));
+    label.classList.add('selected');
+    customData.printType = label.querySelector('input').value;
+  }
+
+  function getCustomData() {
+    return customData;
+  }
+
+  function getCustomDataString() {
+    let str = '';
+    if (customData.color) str += `Color: ${customData.color}\n`;
+    if (customData.printType) str += `Print Type: ${customData.printType}\n`;
+    if (customData.text) str += `Text: ${customData.text}\n`;
+    if (customData.fileName) str += `File: ${customData.fileName}\n`;
+    if (customData.instructions) str += `Instructions: ${customData.instructions}`;
+    return str || 'No customizations';
+  }
+
+  function getFeatureIcon(key) {
+    const icons = {
+      'service': '🖨️', 'sizes': '📏', 'paper': '📄', 'turnaround': '⚡',
+      'minOrder': '📦', 'styles': '🎨', 'includes': '✅', 'types': '🔧', 'print': '🖼️', 'material': '🧱', 'finish': '✨'
+    };
+    return icons[key.toLowerCase()] || '✓';
+  }
+
+  function selectSize(btn, size) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSize = size;
+  }
+
+  function updateQty(change) {
+    currentQty = Math.max(1, currentQty + change);
+    document.getElementById('product-qty').value = currentQty;
+  }
+
+  function addToCart() {
+    if (!selectedProduct) return;
+    const customStr = selectedProduct.customOptions ? getCustomDataString() : null;
+    Cart.add(selectedProduct.id, currentQty, selectedSize, customStr);
+    showToast('Added to cart!', '✅');
+  }
+
+  function buyNow() {
+    if (!selectedProduct) return;
+    // Clear cart first - buy only this product
+    Cart.clear();
+    // Add this product with selected options
+    const customStr = selectedProduct.customOptions ? getCustomDataString() : null;
+    Cart.add(selectedProduct.id, currentQty, selectedSize, customStr);
+    // Go directly to checkout
+    window.location.href = 'checkout.html';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initNav();
+    loadProduct();
+  });
+</script>
+
+</body>
+</html>

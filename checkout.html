@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Sri Kumaran Xerox & Printers</title>
+  <meta name="description" content="Complete your order at Sri Kumaran Xerox & Printers." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sri Kumaran<span>Xerox</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-content">
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Sri Kumaran Xerox & Printers</span>
+      <h1>Checkout</h1>
+      <p>Review your order and proceed to payment.</p>
+    </div>
+  </div>
+
+  <!-- Checkout Section -->
+  <div class="cart-section">
+    <div class="container">
+      <div class="cart-layout">
+
+        <!-- Cart Items -->
+        <div class="cart-items">
+          <div class="cart-table-header">
+            <div>Service / Product</div>
+            <div>Size/Type</div>
+            <div>Qty</div>
+            <div>Price</div>
+            <div></div>
+          </div>
+          <div id="cart-items-container">
+            <!-- Injected by JS -->
+          </div>
+          <div class="cart-empty" id="cart-empty" style="display:none;">
+            <div class="cart-empty-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>Browse our services and add items to your cart.</p>
+            <a href="products.html" class="btn btn-primary">Browse Services</a>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <div class="summary-title">Order Summary</div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span class="amount" id="summary-subtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Quantity</span>
+            <span id="summary-qty">0</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span class="amount" id="summary-total">₹0</span>
+          </div>
+          <div class="summary-actions">
+            <button class="btn btn-primary btn-full" onclick="proceedToPayment()" id="checkout-btn">
+              Proceed to Payment
+            </button>
+            <a href="products.html" class="btn btn-outline btn-full" style="margin-top:8px;">
+              Add More Services
+            </a>
+          </div>
+          <p class="summary-note">
+            After payment, we'll confirm your order via WhatsApp.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Note -->
+  <section style="background:var(--beige);padding:48px 0;">
+    <div class="container">
+      <div style="max-width:600px;margin:0 auto;text-align:center;">
+        <span class="eyebrow">How It Works</span>
+        <h2 style="margin:16px 0;">Order Process</h2>
+        <div style="text-align:left;margin-top:24px;">
+          <div style="display:flex;gap:16px;margin-bottom:20px;">
+            <div style="width:32px;height:32px;background:var(--off-black);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">1</div>
+            <div>
+              <strong>Add to Cart</strong>
+              <p style="color:var(--mid-grey);font-size:0.85rem;margin-top:4px;">Select your required services and add to cart.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;margin-bottom:20px;">
+            <div style="width:32px;height:32px;background:var(--off-black);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">2</div>
+            <div>
+              <strong>Checkout</strong>
+              <p style="color:var(--mid-grey);font-size:0.85rem;margin-top:4px;">Review your order and proceed to payment.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;">
+            <div style="width:32px;height:32px;background:var(--off-black);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">3</div>
+            <div>
+              <strong>Payment & Confirmation</strong>
+              <p style="color:var(--mid-grey);font-size:0.85rem;margin-top:4px;">Make payment and receive confirmation via WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Sri Kumaran<span>Xerox</span></div>
+        <p>Professional printing services in Palani, Tamil Nadu. Quality prints, quick turnaround, competitive prices since 2012.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="products.html">All Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="https://wa.me/916385938660" target="_blank">WhatsApp</a>
+        <a href="tel:+919994106435">+91 99941 06435</a>
+        <a href="mailto:srikumaranprinters2012@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-bottom-text">© 2025 Sri Kumaran Xerox & Printers. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function renderCart() {
+    const cart = Cart.get();
+    const container = document.getElementById('cart-items-container');
+    const empty = document.getElementById('cart-empty');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    if (cart.length === 0) {
+      container.innerHTML = '';
+      empty.style.display = 'block';
+      checkoutBtn.disabled = true;
+      checkoutBtn.style.opacity = '0.5';
+      document.getElementById('summary-subtotal').textContent = '₹0';
+      document.getElementById('summary-total').textContent = '₹0';
+      document.getElementById('summary-qty').textContent = '0';
+      return;
+    }
+
+    empty.style.display = 'none';
+    checkoutBtn.disabled = false;
+    checkoutBtn.style.opacity = '1';
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-img">${item.icon}</div>
+          <div>
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-category">${item.category}</div>
+            ${item.customData ? `<div class="cart-item-custom" style="font-size:0.75rem;color:var(--mid-grey);margin-top:4px;">${item.customData}</div>` : ''}
+          </div>
+        </div>
+        <div class="cart-item-size">${item.size || 'Standard'}</div>
+        <div class="cart-item-qty">
+          <button class="cart-qty-btn" onclick="updateQty('${item.key}', ${item.qty - 1})">−</button>
+          <span class="cart-qty-num">${item.qty}</span>
+          <button class="cart-qty-btn" onclick="updateQty('${item.key}', ${item.qty + 1})">+</button>
+        </div>
+        <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+        <button class="cart-remove-btn" onclick="Cart.remove('${item.key}'); renderCart();">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    `).join('');
+
+    document.getElementById('summary-subtotal').textContent = formatPrice(Cart.total());
+    document.getElementById('summary-total').textContent = formatPrice(Cart.total());
+    document.getElementById('summary-qty').textContent = Cart.count();
+  }
+
+  function updateQty(key, qty) {
+    Cart.updateQty(key, qty);
+    renderCart();
+  }
+
+  function proceedToPayment() {
+    const cart = Cart.get();
+    if (cart.length === 0) {
+      showToast('Your cart is empty!', '⚠️');
+      return;
+    }
+    window.location.href = 'payment.html';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initNav();
+    renderCart();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services — Sri Kumaran Xerox & Printers</title>
+  <meta name="description" content="Browse all printing services offered by Sri Kumaran Xerox & Printers in Palani - Xerox, Color Printouts, Large Format Printing, Photo Printing, Lamination, and more." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sri Kumaran<span>Xerox</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Cart
+          <span class="cart-count hidden">0</span>
+        </a>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Cart</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-content">
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Sri Kumaran Xerox & Printers</span>
+      <h1>Our Services</h1>
+      <p>Professional printing solutions for all your needs — from basic xerox to custom gifts.</p>
+    </div>
+  </div>
+
+  <!-- Services Layout -->
+  <div class="products-layout">
+    <div class="container">
+
+      <!-- Mobile Filters -->
+      <div class="mobile-filter-bar" id="mobile-filters">
+        <button class="mobile-filter-btn active" data-cat="All">All</button>
+        <button class="mobile-filter-btn" data-cat="Frames">Frames</button>
+        <button class="mobile-filter-btn" data-cat="Stickers">Stickers</button>
+        <button class="mobile-filter-btn" data-cat="Lamination">Lamination</button>
+        <button class="mobile-filter-btn" data-cat="Custom Gifts">Custom Gifts</button>
+      </div>
+
+      <div class="products-layout-inner">
+
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar">
+          <div class="filters-title">Categories</div>
+
+          <div class="filter-group">
+            <div class="filter-group-label">Service Type</div>
+            <button class="filter-option active" data-cat="All">
+              All Services <span class="filter-option-count">8</span>
+            </button>
+            <button class="filter-option" data-cat="Frames">
+              Frames <span class="filter-option-count">2</span>
+            </button>
+            <button class="filter-option" data-cat="Stickers">
+              Stickers <span class="filter-option-count">1</span>
+            </button>
+            <button class="filter-option" data-cat="Lamination">
+              Lamination <span class="filter-option-count">1</span>
+            </button>
+            <button class="filter-option" data-cat="Custom Gifts">
+              Custom Gifts <span class="filter-option-count">4</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Services Area -->
+        <div>
+          <div class="products-toolbar">
+            <div class="products-count">Showing <strong id="product-count">12</strong> services</div>
+          </div>
+          <div class="products-grid-main" id="products-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Sri Kumaran<span>Xerox</span></div>
+        <p>Professional printing services in Palani, Tamil Nadu. Quality prints, quick turnaround, competitive prices since 2012.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="products.html?cat=Xerox">Xerox</a>
+        <a href="products.html?cat=Printouts">Printouts</a>
+        <a href="products.html?cat=Large Format">Large Format</a>
+        <a href="products.html?cat=Photo Printing">Photo Printing</a>
+        <a href="products.html?cat=Frames">Frames & Stickers</a>
+        <a href="products.html?cat=Custom">T-shirt & Gifts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="https://wa.me/916385938660" target="_blank">WhatsApp Us</a>
+        <a href="tel:+919994106435">+91 99941 06435</a>
+        <a href="tel:+919894054745">+91 98940 54745</a>
+        <a href="mailto:srikumaranprinters2012@gmail.com">srikumaranprinters2012@gmail.com</a>
+        <a href="#">Palani, Tamil Nadu</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-bottom-text">© 2025 Sri Kumaran Xerox & Printers. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  let activeCategory = 'All';
+
+  function getFilteredProducts() {
+    let list = [...PRODUCTS];
+
+    if (activeCategory !== 'All') {
+      list = list.filter(p => p.category === activeCategory);
+    }
+
+    return list;
+  }
+
+  function renderProducts() {
+    const list = getFilteredProducts();
+    const grid = document.getElementById('products-grid');
+    document.getElementById('product-count').textContent = list.length;
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="no-results"><h3>No services found</h3><p>Try selecting a different category.</p></div>`;
+      return;
+    }
+    grid.innerHTML = list.map(productCardHTML).join('');
+  }
+
+  // Category filters
+  document.querySelectorAll('.filter-option[data-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-option[data-cat]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      renderProducts();
+    });
+  });
+
+  // Mobile filters
+  document.querySelectorAll('.mobile-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mobile-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      document.querySelectorAll('.filter-option[data-cat]').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === activeCategory);
+      });
+      renderProducts();
+    });
+  });
+
+  // URL param pre-filter & Initial Render
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat');
+    
+    if (cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-option[data-cat]').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === activeCategory);
+      });
+      document.querySelectorAll('.mobile-filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === activeCategory);
+      });
+    }
+    
+    renderProducts();
+    initNav();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment — Sri Kumaran Xerox & Printers</title>
+  <meta name="description" content="Complete your payment for Sri Kumaran Xerox & Printers order." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .payment-method {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .payment-method:hover {
+      border-color: var(--mid-grey);
+    }
+    .payment-method.selected {
+      border-color: var(--off-black);
+      background: var(--beige);
+    }
+    .payment-method-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .payment-method-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .payment-method-title {
+      font-weight: 500;
+      color: var(--off-black);
+    }
+    .payment-method-desc {
+      font-size: 0.85rem;
+      color: var(--mid-grey);
+    }
+    .payment-details {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .payment-method.selected .payment-details {
+      display: block;
+    }
+    .upi-apps {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .upi-app {
+      padding: 12px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .upi-app:hover {
+      border-color: var(--off-black);
+    }
+    .bank-details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .bank-details-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .bank-details-row:last-child {
+      border-bottom: none;
+    }
+    .bank-label {
+      font-size: 0.85rem;
+      color: var(--mid-grey);
+    }
+    .bank-value {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .copy-btn {
+      background: var(--beige);
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .payment-note {
+      background: var(--beige);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .payment-note-title {
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .payment-note-text {
+      font-size: 0.85rem;
+      color: var(--mid-grey);
+    }
+    .order-review {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .order-review-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .order-review-item:last-child {
+      border-bottom: none;
+    }
+    .cod-verification {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sri Kumaran<span>Xerox</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-content">
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Sri Kumaran Xerox & Printers</span>
+      <h1>Payment</h1>
+      <p>Complete your payment to confirm your order.</p>
+    </div>
+  </div>
+
+  <!-- Payment Section -->
+  <div class="cart-section">
+    <div class="container">
+      <div class="cart-layout">
+
+        <!-- Payment Options -->
+        <div style="grid-column: 1 / -1;">
+          
+          <!-- Order Review -->
+          <div class="order-review">
+            <div style="font-size:0.7rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid-grey);margin-bottom:16px;">Order Summary</div>
+            <div id="order-review-items"></div>
+            <div class="order-review-item" style="border-top:2px solid var(--off-black);margin-top:12px;padding-top:16px;">
+              <strong>Total Amount</strong>
+              <strong id="order-total" style="font-size:1.2rem;">₹0</strong>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <div style="margin-bottom:24px;">
+            <div style="font-size:0.7rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid-grey);margin-bottom:16px;">Select Payment Method</div>
+            <div class="payment-methods">
+              
+              <!-- UPI -->
+              <div class="payment-method selected" data-method="upi" onclick="selectPayment('upi')">
+                <div class="payment-method-header">
+                  <div class="payment-method-icon">📱</div>
+                  <div>
+                    <div class="payment-method-title">UPI Payment</div>
+                    <div class="payment-method-desc">Pay via GPay, PhonePe, Paytm, etc.</div>
+                  </div>
+                </div>
+                <div class="payment-details">
+                  <div class="bank-details">
+                    <div class="bank-details-row">
+                      <span class="bank-label">UPI ID</span>
+                      <span class="bank-value">srikumaranprinters@oksbi <button class="copy-btn" onclick="copyToClipboard('srikumaranprinters@oksbi')">Copy</button></span>
+                    </div>
+                    <div class="bank-details-row">
+                      <span class="bank-label">QR Code</span>
+                      <span class="bank-value">Scan QR at shop</span>
+                    </div>
+                  </div>
+                  <p style="font-size:0.8rem;color:var(--mid-grey);margin-top:12px;">After payment, send screenshot via WhatsApp for confirmation.</p>
+                </div>
+              </div>
+
+              <!-- Bank Transfer -->
+              <div class="payment-method" data-method="bank" onclick="selectPayment('bank')">
+                <div class="payment-method-header">
+                  <div class="payment-method-icon">🏦</div>
+                  <div>
+                    <div class="payment-method-title">Bank Transfer</div>
+                    <div class="payment-method-desc">Direct transfer to bank account</div>
+                  </div>
+                </div>
+                <div class="payment-details">
+                  <div class="bank-details">
+                    <div class="bank-details-row">
+                      <span class="bank-label">Bank Name</span>
+                      <span class="bank-value">State Bank of India</span>
+                    </div>
+                    <div class="bank-details-row">
+                      <span class="bank-label">Account Name</span>
+                      <span class="bank-value">Sri Kumaran Xerox</span>
+                    </div>
+                    <div class="bank-details-row">
+                      <span class="bank-label">Account No.</span>
+                      <span class="bank-value">1234567890 <button class="copy-btn" onclick="copyToClipboard('1234567890')">Copy</button></span>
+                    </div>
+                    <div class="bank-details-row">
+                      <span class="bank-label">IFSC Code</span>
+                      <span class="bank-value">SBIN0001234 <button class="copy-btn" onclick="copyToClipboard('SBIN0001234')">Copy</button></span>
+                    </div>
+                  </div>
+                  <p style="font-size:0.8rem;color:var(--mid-grey);margin-top:12px;">After transfer, share transaction ID via WhatsApp.</p>
+                </div>
+              </div>
+
+              <!-- Cash on Delivery -->
+              <div class="payment-method" data-method="cod" onclick="selectPayment('cod')">
+                <div class="payment-method-header">
+                  <div class="payment-method-icon">💵</div>
+                  <div>
+                    <div class="payment-method-title">Cash on Delivery</div>
+                    <div class="payment-method-desc">Pay when you collect</div>
+                  </div>
+                </div>
+                <div class="payment-details">
+                  <p style="font-size:0.85rem;color:var(--mid-grey);margin-bottom:16px;">Pay directly when you visit our shop to collect your order.</p>
+                  <div class="cod-verification">
+                    <div style="font-weight:500;margin-bottom:8px;">Order Verification</div>
+                    <p style="font-size:0.8rem;color:var(--mid-grey);">We'll send order confirmation via WhatsApp. Show this when collecting your order.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pay at Shop -->
+              <div class="payment-method" data-method="shop" onclick="selectPayment('shop')">
+                <div class="payment-method-header">
+                  <div class="payment-method-icon">🏪</div>
+                  <div>
+                    <div class="payment-method-title">Visit Shop</div>
+                    <div class="payment-method-desc">Pay at our physical store</div>
+                  </div>
+                </div>
+                <div class="payment-details">
+                  <p style="font-size:0.85rem;color:var(--mid-grey);margin-bottom:16px;">Visit our shop at Doctor Ponnusamy Complex, Palani. We'll help you with payment and order processing.</p>
+                  <a href="https://wa.me/916385938660?text=I%20want%20to%20visit%20the%20shop" target="_blank" class="btn btn-outline btn-sm">Get Directions</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Payment Note -->
+          <div class="payment-note">
+            <div class="payment-note-title">
+              <span>⚡</span> Important
+            </div>
+            <p class="payment-note-text">After making payment, please send payment confirmation via WhatsApp to +91 63859 38660. We'll verify and confirm your order within 2 hours.</p>
+          </div>
+
+          <!-- Confirm Button -->
+          <button class="btn btn-primary btn-full" onclick="confirmOrder()" style="padding:18px;font-size:1rem;">
+            Confirm Order & Pay
+          </button>
+
+          <div style="text-align:center;margin-top:16px;">
+            <a href="checkout.html" style="color:var(--mid-grey);font-size:0.85rem;">← Back to Checkout</a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Sri Kumaran<span>Xerox</span></div>
+        <p>Professional printing services in Palani, Tamil Nadu. Quality prints, quick turnaround, competitive prices since 2012.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="products.html">All Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="https://wa.me/916385938660" target="_blank">WhatsApp</a>
+        <a href="tel:+919994106435">+91 99941 06435</a>
+        <a href="mailto:srikumaranprinters2012@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-bottom-text">© 2025 Sri Kumaran Xerox & Printers. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  let selectedMethod = 'upi';
+
+  function selectPayment(method) {
+    selectedMethod = method;
+    document.querySelectorAll('.payment-method').forEach(el => {
+      el.classList.remove('selected');
+      if (el.dataset.method === method) {
+        el.classList.add('selected');
+      }
+    });
+  }
+
+  function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Copied to clipboard!', '✓');
+    });
+  }
+
+  function renderOrderReview() {
+    const cart = Cart.get();
+    const container = document.getElementById('order-review-items');
+    
+    if (cart.length === 0) {
+      window.location.href = 'products.html';
+      return;
+    }
+
+    container.innerHTML = cart.map(item => `
+      <div class="order-review-item">
+        <div>
+          <div style="font-weight:500;">${item.name}</div>
+          <div style="font-size:0.85rem;color:var(--mid-grey);">${item.size || 'Standard'} × ${item.qty}</div>
+          ${item.customData && item.customData !== 'No customizations' ? `<div style="font-size:0.75rem;color:var(--mid-grey);margin-top:4px;font-style:italic;">${item.customData}</div>` : ''}
+        </div>
+        <div>${formatPrice(item.price * item.qty)}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('order-total').textContent = formatPrice(Cart.total());
+  }
+
+  function confirmOrder() {
+    const cart = Cart.get();
+    if (cart.length === 0) {
+      showToast('Your cart is empty!', '⚠️');
+      return;
+    }
+
+    let msg = `*New Order - Sri Kumaran Xerox* 🖨️\n\n`;
+    msg += `*Order Details:*\n`;
+    cart.forEach(item => {
+      msg += `• ${item.name}\n  ${item.size || 'Standard'} × ${item.qty} = ${formatPrice(item.price * item.qty)}\n`;
+      if (item.customData && item.customData !== 'No customizations') {
+        msg += `  📝 Customization:\n  ${item.customData}\n`;
+      }
+      msg += `\n`;
+    });
+    msg += `*Total: ${formatPrice(Cart.total())}*\n\n`;
+    msg += `*Payment Method:* ${getPaymentMethodName()}\n\n`;
+    msg += `Please confirm my order. Thank you!`;
+
+    const waUrl = `https://wa.me/916385938660?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+
+    showToast('Order details sent via WhatsApp!', '✅');
+    
+    setTimeout(() => {
+      Cart.clear();
+      window.location.href = 'order-confirmation.html';
+    }, 2000);
+  }
+
+  function getPaymentMethodName() {
+    const methods = {
+      'upi': 'UPI Payment',
+      'bank': 'Bank Transfer',
+      'cod': 'Cash on Delivery',
+      'shop': 'Visit Shop'
+    };
+    return methods[selectedMethod] || 'Not Selected';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initNav();
+    renderOrderReview();
+  });
+</script>
+
+</body>
+</html>
